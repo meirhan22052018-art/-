@@ -18,4 +18,299 @@ let currentPage='home';const previousPage=page;page=function(id){currentPage=id;
 </script><style>#thread pre{padding:12px;background:#2563eb0c;border-radius:12px;user-select:text;-webkit-user-select:text}#guest button{margin:4px 0}#chat button{margin-top:8px}#preview[hidden]{display:none!important}</style><script>
 let active=null;const labels={ru:['Имя','Формулы','Уведомления','Аккаунт','Добро пожаловать','Скоро','Продолжить как гость','Кратко','Объясни','Другой способ','Дополнительный вопрос','Отправить','Лимит запросов исчерпан. Попробуйте позже.','Слишком много запросов. Подождите минуту.','Сервис временно недоступен.','Фото не подходит. Выберите другое.','ИИ временно занят.','Ответ не получен.','История хранится на этом устройстве.','Ответ готов','Нет уведомлений','Примеры формул'],kk:['Аты','Формулалар','Хабарландырулар','Аккаунт','Қош келдіңіз','Жақында','Қонақ ретінде жалғастыру','Қысқаша','Түсіндір','Басқа тәсіл','Қосымша сұрақ','Жіберу','Сұраныс лимиті аяқталды. Кейінірек қайталап көріңіз.','Сұраныс тым көп. Бір минут күтіңіз.','Қызмет уақытша қолжетімсіз.','Фото жарамсыз. Басқа фото таңдаңыз.','Жасанды интеллект уақытша бос емес.','Жауап алынбады.','Тарих осы құрылғыда сақталады.','Жауап дайын','Хабарландырулар жоқ','Формула мысалдары']};const L=i=>labels[$('lang').value][i];function errorText(code){return L(({QUOTA:12,RATE:13,PHOTO:15,BUSY:16,EMPTY:17})[code]??14)}
 function newLabels(){['nameLabel','formulas','notifications','account','welcome','unused','guestGo','short','explain','alternative','unused','ask'].forEach((id,i)=>{if($(id))$(id).textContent=L(i)});document.querySelectorAll('.soon').forEach(x=>x.textContent=L(5));$('question').placeholder=L(10);$('gl').textContent=$('lang').value==='kk'?'Сынып':'Класс'}const before=$('lang').onchange;$('lang').onchange=()=>{before();newLabels()};newLabels();$('grade').value=localStorage.getItem('reshalka-grade')||'7';$('grade').onchange=()=>localStorage.setItem('reshalka-grade',$('grade').value);$('profileName').value=localStorage.getItem('reshalka-name')||'';$('profileName').oninput=()=>localStorage.setItem('reshalka-name',$('profileName').value);
-function guest(){ $('guest').hidden=false;$('home').hidde
+function guest() {
+  $('guest').hidden = false;
+  $('home').hidden = true;
+  $('result').hidden = true;
+  $('offline').hidden = true;
+  $('historyPage').hidden = true;
+  $('settingsPage').hidden = true;
+  document.querySelector('nav').hidden = true;
+}
+
+$('guestGo').onclick = () => {
+  localStorage.setItem('reshalka-guest', '1');
+  $('guest').hidden = true;
+  document.querySelector('nav').hidden = false;
+  page('home');
+};
+
+$('account').onclick = guest;
+
+function formatAnswer(el, text) {
+  el.replaceChildren();
+  const parts = String(text || '').split(/(\*\*[\s\S]+?\*\*)/g);
+
+  parts.forEach(part => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      el.appendChild(strong);
+    } else {
+      el.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+const originalShow = show;
+
+show = function(answer, photo = '') {
+  originalShow(answer, photo);
+  formatAnswer($('answer'), answer);
+};
+
+function renderThread() {
+  $('thread').replaceChildren();
+
+  if (!active) return;
+
+  (active.thread || []).forEach(item => {
+    const box = document.createElement('div');
+    const question = document.createElement('b');
+    const answer = document.createElement('pre');
+
+    question.textContent = item.question;
+    formatAnswer(answer, item.answer);
+
+    box.append(question, answer);
+    $('thread').appendChild(box);
+  });
+}
+
+let asking = false;
+
+async function askQuestion(question) {
+  question = String(question || '').trim();
+
+  if (!question || asking) return;
+
+  if (!navigator.onLine) {
+    alert(tr('offlineText'));
+    return;
+  }
+
+  if (!active || !active.photo) {
+    alert(tr('choosePhoto'));
+    return;
+  }
+
+  const task = active;
+  asking = true;
+
+  const buttons = ['ask', 'short', 'explain', 'alternative'];
+
+  buttons.forEach(id => $(id).disabled = true);
+  $('ask').textContent = tr('working');
+
+  try {
+    const response = await fetch('/api/solve', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        image: task.photo.split(',')[1],
+        mime: 'image/jpeg',
+        grade: task.grade || $('grade').value,
+        subject: task.subject,
+        mode: 'followup',
+        lang: $('lang').value,
+        question: question,
+        previous: [
+          task.answer,
+          ...(task.thread || []).map(
+            x => x.question + '\n' + x.answer
+          )
+        ].join('\n').slice(-12000)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'UNAVAILABLE');
+    }
+
+    if (!data.answer) {
+      throw new Error('EMPTY');
+    }
+
+    task.thread = task.thread || [];
+
+    task.thread.push({
+      question: question,
+      answer: data.answer
+    });
+
+    const records = load().map(item =>
+      item.id === task.id ? task : item
+    );
+
+    try {
+      save(records);
+    } catch {
+      alert(L(18));
+    }
+
+    if (active === task) {
+      renderThread();
+      $('question').value = '';
+    }
+
+    notifyDone();
+
+  } catch (error) {
+    alert(errorText(error.message));
+  } finally {
+    asking = false;
+    buttons.forEach(id => $(id).disabled = false);
+    $('ask').textContent = L(11);
+  }
+}
+
+$('ask').onclick = () =>
+  askQuestion($('question').value);
+
+$('short').onclick = () =>
+  askQuestion(
+    $('lang').value === 'kk'
+      ? 'Қысқаша жауап бер'
+      : 'Дай краткий ответ'
+  );
+
+$('explain').onclick = () =>
+  askQuestion(
+    $('lang').value === 'kk'
+      ? 'Қарапайым тілмен түсіндір'
+      : 'Объясни простыми словами'
+  );
+
+$('alternative').onclick = () =>
+  askQuestion(
+    $('lang').value === 'kk'
+      ? 'Басқа тәсілмен шеш'
+      : 'Реши другим способом'
+  );
+
+const formulaData = {
+  1: ['2 + 3 = 5', '5 − 2 = 3'],
+  2: ['a + b = b + a', '2 × 3 = 6'],
+  3: ['P = 4a', 'S = a × b'],
+  4: ['s = v × t', 'v = s / t'],
+  5: ['S = a × b', 'V = a × b × c'],
+  6: ['a / b = c / d', 'a × d = b × c'],
+  7: ['F = mg', 'ρ = m / V', 'v = s / t'],
+  8: ['I = U / R', 'P = UI', 'a² + b² = c²'],
+  9: ['D = b² − 4ac', 'F = ma'],
+  10: ['sin²α + cos²α = 1', 'E = mv² / 2'],
+  11: ["(xⁿ)′ = nxⁿ⁻¹", 'E = mc²']
+};
+
+function openPanel(title, lines) {
+  const dialog = document.createElement('dialog');
+
+  dialog.style.cssText =
+    'width:90%;max-width:420px;border:1px solid #94a3b8;' +
+    'border-radius:24px;padding:24px;' +
+    'background:' +
+    (document.body.classList.contains('dark')
+      ? '#1f2937;color:white'
+      : 'white;color:#17233c');
+
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  dialog.appendChild(heading);
+
+  lines.forEach(line => {
+    const p = document.createElement('p');
+    p.textContent = line;
+    dialog.appendChild(p);
+  });
+
+  const close = document.createElement('button');
+  close.className = 'primary';
+  close.textContent =
+    $('lang').value === 'kk' ? 'Жабу' : 'Закрыть';
+
+  close.onclick = () => dialog.close();
+  dialog.appendChild(close);
+
+  dialog.addEventListener('close', () => dialog.remove());
+
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+$('formulas').onclick = () => {
+  openPanel(
+    L(21) + ' · ' + $('grade').value,
+    formulaData[$('grade').value] || []
+  );
+};
+
+$('notifications').onclick = () => {
+  const records = load().slice(0, 10);
+
+  openPanel(
+    L(2),
+    records.length
+      ? records.map(item => L(19) + ' · ' + item.date)
+      : [L(20)]
+  );
+};
+
+const fixedStyle = document.createElement('style');
+
+fixedStyle.textContent = `
+  dialog::backdrop {
+    background: rgba(15,23,42,.55);
+    backdrop-filter: blur(5px);
+  }
+
+  dialog {
+    animation: enter .25s ease;
+  }
+
+  #chat .row button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  #thread pre {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  #nameLabel {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  #profileName {
+    margin-bottom: 12px;
+  }
+
+  body.dark input {
+    background: #1f2937;
+    color: #e5e7eb;
+    border-color: #374151;
+  }
+`;
+
+document.head.appendChild(fixedStyle);
+
+newLabels();
+history();
+
+if (localStorage.getItem('reshalka-guest') !== '1') {
+  guest();
+} else {
+  $('guest').hidden = true;
+  page('home');
+}
+
+</script>
+</body>
+</html>
