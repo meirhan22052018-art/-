@@ -1,0 +1,2 @@
+# Решалка 2.0
+Import this folder into a GitHub repository, then import the repository into Vercel (Framework Preset: Other). In Vercel Settings > Environment Variables add GEMINI_API_KEY with a NEW key from Google AI Studio. Optionally set GEMINI_MODEL to an available image-capable Gemini model. Redeploy. No key is included. History is stored in browser localStorage. This prototype has no authentication or persistent rate limiting: restrict access before sharing publicly to protect API quota. Live Gemini and deployment have not been tested.
