@@ -1,4 +1,5 @@
-const CACHE = 'reshalka-shell-v5';
+const CACHE = 'reshalka-shell-v6';
+
 const SHELL = [
   '/',
   '/index.html',
