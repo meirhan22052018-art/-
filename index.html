@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#2563eb"><title>Решалка</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#19213a;font:16px system-ui}main{max-width:620px;margin:auto;padding:22px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:28px}section{background:white;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 5px 25px #18244a0b}button,select,input,textarea{font:inherit;border:1px solid #dce1ee;border-radius:12px;padding:12px;background:white;color:inherit}button{cursor:pointer}select,textarea{width:100%;margin:6px 0 12px}label{font-size:14px;font-weight:600}.primary{background:#5145df;color:white;border:0;width:100%;font-weight:700;padding:16px}.upload{display:block;text-align:center;border:2px dashed #a9a2f4;padding:28px;border-radius:16px;background:#f7f6ff;cursor:pointer}img{max-width:100%;max-height:260px;border-radius:12px;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65}.muted{color:#69718b;font-size:14px}.row{display:flex;gap:10px}.row>div{flex:1}button:disabled{opacity:.5}body{background:#f5f6f8;color:#182230}main{padding:18px 16px 90px}section{border:1px solid #e2e5ea;border-radius:16px;box-shadow:none}.primary{background:#2563eb}.upload{background:#eff6ff;border-color:#93b4ef}header h1{font-size:25px}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;background:white;padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ddd}nav button{border:0;font-size:13px}body.dark{background:#111827;color:#e5e7eb}body.dark section,body.dark button,body.dark select,body.dark textarea,body.dark nav{background:#1f2937;color:#eee;border-color:#374151}body.dark .primary{background:#2563eb}body.dark .upload{background:#24344c}body.dark .muted{color:#b0bdd0}[hidden]{display:none!important}</style><style>
 :root{--blue:#2563eb;--surface:#fff;--line:#e4e9f2;--ink:#17233c}body{background:#f5f7fc;color:var(--ink);-webkit-tap-highlight-color:transparent}main{max-width:540px;padding:24px 20px 110px}header h1{font-size:30px;letter-spacing:-1.3px;display:flex;align-items:center;gap:10px}header h1 svg{background:var(--blue);color:white;border-radius:12px;padding:8px;width:42px;height:42px}header select{margin:0}#intro{font-size:15px;margin:0 0 24px}section{border-radius:26px;padding:22px;border:1px solid var(--line);box-shadow:0 8px 32px #1e3a8a08;animation:enter .32s ease both}button,select,textarea,.upload{transition:background .2s,color .2s,transform .18s,box-shadow .2s;border-radius:14px}button:active,.upload:active{transform:scale(.96);background:#2563eb!important;color:white!important}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}button svg,.upload svg{width:21px;height:21px;vertical-align:middle;margin-right:8px}.upload{background:#2563eb;color:white;border:0;padding:30px 16px;font-size:17px;box-shadow:0 8px 20px #2563eb30}.upload svg{display:block;width:44px;height:44px;margin:0 auto 12px;animation:scan 2.8s ease-in-out infinite}#cameraBtn{margin-bottom:20px;background:#edf4ff;color:#1d4ed8;border:0;font-weight:600}label{font-size:13px;color:#64748b}select,textarea{background:#f8fafc;border-color:#e2e8f0;padding:14px}textarea{min-height:88px}.primary{padding:18px;box-shadow:0 6px 18px #2563eb30}.primary:disabled{opacity:.8;animation:pulse 1.3s infinite}#status:empty{display:none}nav{gap:4px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #17233c08}nav button{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#64748b;background:transparent;padding:10px 4px;font-weight:600;font-size:11px}nav button svg{width:23px;height:23px;margin:0}nav button.active{background:#eaf1ff;color:#2563eb}body.dark nav button.active{background:#233f70;color:#93c5fd}body.dark{--line:#374151;--ink:#e5e7eb}body.dark label{color:#b0bdd0}body.dark .upload{background:#2563eb}#settingsPage button{width:100%;text-align:left}#history>div{display:flex;gap:8px}#history>div button:first-child{flex:1;text-align:left}#preview{display:block;margin:12px auto;object-fit:contain}h2{letter-spacing:-.6px}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 6px #2563eb25}}@keyframes scan{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-html,body{overscroll-behavior-y:none}body{-webkit-user-select:none;user-select:none}#answer,input,textarea{-webkit-user-select:text;user-select:text}#answer::selection{background:#bfdbfe;color:#17233c}#offline{text-align:center} .offlineIcon{margin:12px auto;width:72px;height:72px;padding:18px;border-radius:24px;background:#eaf1ff;color:#2563eb}.offlineIcon svg{width:100%;height:100%}#history button:first-child{display:flex;align-items:center;gap:12px}#history img{width:64px;height:64px;object-fit:cover;margin:0}#resultPhoto{display:block;margin:0 auto 16px} </style><main><header><h1>Решалка</h1></header><p id="intro" class="muted">Твой помощник в учёбе</p><section id="offline" hidden><div class="offlineIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 3 18 18M2 8a16 16 0 0 1 4-3m4-1a16 16 0 0 1 12 4M5 12a11 11 0 0 1 4-2m5 0a11 11 0 0 1 5 2M8 16a6 6 0 0 1 8 0m-4 4h.01"/></svg></div><h2 id="offlineTitle"></h2><p id="offlineText" class="muted"></p><button id="retry" class="primary"></button></section><section id="guest" hidden><h2 id="welcome"></h2><p><button disabled style="width:100%">Google · <span class="soon"></span></button></p><p><button disabled style="width:100%">Apple · <span class="soon"></span></button></p><button id="guestGo" class="primary"></button></section><section id="home"><label class="upload" for="photo" id="upload">📷 Сделать фото или выбрать из галереи</label><button id="cameraBtn" style="width:100%;margin-top:8px">Камера</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="photo" type="file" accept="image/*" hidden><img id="preview" hidden><div class="row"><div><label id="sl">Предмет</label><select id="subject"></select></div></div><label id="ml">Режим</label><select id="mode"></select><textarea id="note" placeholder="Комментарий (необязательно)"></textarea><button class="primary" id="solve">Решить задание</button><p id="status" role="status"></p></section><section id="result" hidden><h2 id="rl">Ответ</h2><img id="resultPhoto" hidden alt=""><pre id="answer"></pre><button id="copy">Копировать</button><div id="chat" style="margin-top:16px"><div id="thread"></div><div class="row" style="flex-wrap:wrap"><button id="short"></button><button id="explain"></button><button id="alternative"></button></div><textarea id="question" maxlength="1000"></textarea><button id="ask" class="primary"></button></div></section><section id="historyPage" hidden><h2 id="hl">История</h2><div id="history"></div><button id="clear">Очистить историю</button></section><section id="settingsPage" hidden><h2 id="settingsTitle">Настройки</h2><label id="gl"></label><select id="grade"></select><label id="nameLabel"></label><input id="profileName" maxlength="60" style="width:100%"><p><button id="formulas"></button></p><p><button id="notifications"></button></p><p><button id="account"></button></p><label id="languageLabel" for="lang">Язык</label><select id="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select><p><button id="theme">Тёмная тема</button></p><p><button id="notify">Включить уведомления</button></p><p><button id="install">Установить приложение</button></p><p id="settingsStatus" role="status"></p></section></main><nav><button id="navHome">Главная</button><button id="navHistory">История</button><button id="navSettings">Настройки</button></nav><script>
+html,body{overscroll-behavior-y:none}body{-webkit-user-select:none;user-select:none}#answer,input,textarea{-webkit-user-select:text;user-select:text}#answer::selection{background:#bfdbfe;color:#17233c}#offline{text-align:center} .offlineIcon{margin:12px auto;width:72px;height:72px;padding:18px;border-radius:24px;background:#eaf1ff;color:#2563eb}.offlineIcon svg{width:100%;height:100%}#history button:first-child{display:flex;align-items:center;gap:12px}#history img{width:64px;height:64px;object-fit:cover;margin:0}#resultPhoto{display:block;margin:0 auto 16px} </style><main><header><h1>Решалка</h1></header><p id="intro" class="muted">Твой помощник в учёбе</p><section id="offline" hidden><div class="offlineIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 3 18 18M2 8a16 16 0 0 1 4-3m4-1a16 16 0 0 1 12 4M5 12a11 11 0 0 1 4-2m5 0a11 11 0 0 1 5 2M8 16a6 6 0 0 1 8 0m-4 4h.01"/></svg></div><h2 id="offlineTitle"></h2><p id="offlineText" class="muted"></p><button id="retry" class="primary"></button></section><section id="guest" hidden><h2 id="welcome"></h2><p><button disabled style="width:100%">Google · <span class="soon"></span></button></p><p><button disabled style="width:100%">Apple · <span class="soon"></span></button></p><button id="guestGo" class="primary"></button></section><section id="home"><label class="upload" for="photo" id="upload">📷 Сделать фото или выбрать из галереи</label><button id="cameraBtn" style="width:100%;margin-top:8px">Камера</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="photo" type="file" accept="image/*" hidden><img id="preview" hidden><div class="row"><div><label id="sl">Предмет</label><select id="subject"></select></div></div><label id="ml">Режим</label><select id="mode"></select><textarea id="note" placeholder="Комментарий (необязательно)"></textarea><button class="primary" id="solve">Решить задание</button><p id="status" role="status"></p></section><section id="result" hidden><h2 id="rl">Ответ</h2><img id="resultPhoto" hidden alt=""><pre id="answer"></pre><button id="copy">Копировать</button><div id="chat" style="margin-top:16px"><div id="thread"></div><div class="row" style="flex-wrap:wrap"><button id="short"></button><button id="explain"></button><button id="alternative"></button></div><textarea id="question" maxlength="1000"></textarea><button id="ask" class="primary"></button></div></section><section id="historyPage" hidden><h2 id="hl">История</h2><div id="history"></div><button id="clear">Очистить историю</button></section><section id="settingsPage" hidden><h2 id="settingsTitle">Настройки</h2><label id="gl"></label><select id="grade"></select><label id="nameLabel"></label><input id="profileName" maxlength="60" style="width:100%"><p><button id="account"></button></p><label id="languageLabel" for="lang">Язык</label><select id="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select><p><button id="theme">Тёмная тема</button></p><p><button id="notify">Включить уведомления</button></p><p><button id="install">Установить приложение</button></p><p id="settingsStatus" role="status"></p></section><section id="formulaPage" hidden><h2 id="formulaTitle"></h2><p class="muted" id="formulaMeta"></p><input id="formulaSearch" type="search" style="width:100%"><div id="formulaFilters" class="filters"></div><div id="formulaList"></div></section></main><nav><button id="navHome">Главная</button><button id="navHistory">История</button><button id="navFormula">Формулы</button><button id="navSettings">Настройки</button></nav><script>
 const $=id=>document.getElementById(id);const dict={ru:{language:'Язык',offlineTitle:'Нет подключения к интернету',offlineText:'Подключитесь к интернету, чтобы решить задание. История доступна без сети.',retry:'Повторить',clearConfirm:'Очистить историю?',photoError:'Не удалось открыть фото',choosePhoto:'Выберите фото',working:'ИИ решает задание…',requestError:'Не удалось получить ответ. Попробуйте снова.',installHelp:'Откройте меню браузера и выберите «Установить приложение».',notifyUnavailable:'Уведомления недоступны',notifyDenied:'Нет разрешения на уведомления'},kk:{language:'Тіл',offlineTitle:'Интернет байланысы жоқ',offlineText:'Тапсырманы шешу үшін интернетке қосылыңыз. Тарихты интернетсіз қарай аласыз.',retry:'Қайта қосылу',clearConfirm:'Тарихты тазалау керек пе?',photoError:'Фото ашылмады',choosePhoto:'Фото таңдаңыз',working:'Жасанды интеллект тапсырманы шешуде…',requestError:'Жауап алу мүмкін болмады. Қайта көріңіз.',installHelp:'Браузер мәзірінен «Қосымшаны орнату» тармағын таңдаңыз.',notifyUnavailable:'Хабарландырулар қолжетімсіз',notifyDenied:'Хабарландыруларға рұқсат берілмеген'}};function tr(k){return dict[$('lang').value==='kk'?'kk':'ru'][k]}let image='';const words={ru:['Твой помощник в учёбе','📷 Сделать фото или выбрать из галереи','Класс','Предмет','Режим','Комментарий (необязательно)','Решить задание','Ответ','Копировать','История','Очистить историю'],kk:['Оқудағы көмекшің','📷 Фото түсіру немесе таңдау','Сынып','Пән','Режим','Қосымша түсініктеме','Тапсырманы шешу','Жауап','Көшіру','Тарих','Тарихты тазалау']};const ids=['intro','upload','gl','sl','ml','note','solve','rl','copy','hl','clear'];function options(id,items){$(id).replaceChildren(...items.map((x,i)=>new Option(x,x)))}options('grade',Array.from({length:11},(_,i)=>i+1));function translate(){let k=$('lang').value;ids.forEach((id,i)=>id==='note'?$(id).placeholder=words[k][i]:$(id).textContent=words[k][i]);options('subject',k==='ru'?['Авто','Математика','Алгебра','Геометрия','Физика','Химия','Биология','История','География','Русский','Казахский','Английский','Информатика']:['Авто','Математика','Алгебра','Геометрия','Физика','Химия','Биология','Тарих','География','Орыс тілі','Қазақ тілі','Ағылшын тілі','Информатика']);options('mode',k==='ru'?['Решить','Подсказать','Проверить']:['Шешу','Көмек беру','Тексеру'])}translate();$('lang').onchange=translate;
 async function readPhoto(input){image='';try{const f=input.files[0];if(!f)return;const b=await createImageBitmap(f);const c=document.createElement('canvas');const s=Math.min(1,1600/Math.max(b.width,b.height));c.width=b.width*s;c.height=b.height*s;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(b,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);image=url.split(',')[1];$('preview').src=url;$('preview').hidden=false;$('status').textContent='';b.close()}catch(e){$('status').textContent=tr('photoError')}};
 $('photo').onchange=()=>readPhoto($('photo'));$('camera').onchange=()=>readPhoto($('camera'));$('cameraBtn').onclick=()=>$('camera').click();
-function load(){try{return JSON.parse(localStorage.getItem('reshalka-history')||'[]')}catch{return []}}function save(h){while(true){try{localStorage.setItem('reshalka-history',JSON.stringify(h));return}catch(e){if(h.length<=1)throw e;h.pop()}}}function show(a,photo=''){page('home');$('answer').textContent=a;$('resultPhoto').hidden=!photo;if(photo)$('resultPhoto').src=photo;$('result').hidden=false}function history(){const h=load();$('history').replaceChildren(...h.map((x,i)=>{const d=document.createElement('div');d.style.marginBottom='10px';const b=document.createElement('button');b.textContent=x.date+' · '+x.subject;if(x.photo){const im=document.createElement('img');im.src=x.photo;im.alt='';b.prepend(im)}b.onclick=()=>{show(x.answer,x.photo);active=x;renderThread()};const del=document.createElement('button');del.textContent='×';del.onclick=()=>{save(load().filter((_,j)=>j!==i));history()};d.append(b,del);return d}))}history();$('clear').onclick=()=>{if(confirm(tr('clearConfirm'))){save([]);history()}};$('copy').onclick=()=>navigator.clipboard.writeText($('answer').textContent);$('solve').onclick=async()=>{if(!navigator.onLine){syncOnline();return}if(!image){$('status').textContent=tr('choosePhoto');return} const sentImage=image;$('solve').disabled=true;$('status').textContent=tr('working');try{const r=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,mime:'image/jpeg',grade:$('grade').value,subject:$('subject').value,mode:$('mode').value,lang:$('lang').value,note:$('note').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'UNAVAILABLE');show(d.answer,'data:image/jpeg;base64,'+sentImage);notifyDone();$('status').textContent='';try{save([{id:Date.now(),date:new Date().toLocaleString(),subject:$('subject').value,answer:d.answer,photo:'data:image/jpeg;base64,'+sentImage,grade:$('grade').value},...load()].slice(0,50));history();active=load()[0];renderThread()}catch{}}catch(e){$('status').textContent=errorText(e.message)}finally{$('solve').disabled=false}};
+function load(){try{return JSON.parse(localStorage.getItem('reshalka-history')||'[]')}catch{return []}}function save(h){while(true){try{localStorage.setItem('reshalka-history',JSON.stringify(h));return}catch(e){if(h.length<=1)throw e;h.pop()}}}function show(a,photo=''){page('home');formatAnswer($('answer'),a);$('resultPhoto').hidden=!photo;if(photo)$('resultPhoto').src=photo;$('result').hidden=false}function history(){const h=load();$('history').replaceChildren(...h.map((x,i)=>{const d=document.createElement('div');d.style.marginBottom='10px';const b=document.createElement('button');b.textContent=x.date+' · '+x.subject;if(x.photo){const im=document.createElement('img');im.src=x.photo;im.alt='';b.prepend(im)}b.onclick=()=>{show(x.answer,x.photo);active=x;renderThread()};const del=document.createElement('button');del.textContent='×';del.onclick=()=>{save(load().filter((_,j)=>j!==i));history()};d.append(b,del);return d}))}history();$('clear').onclick=()=>{if(confirm(tr('clearConfirm'))){save([]);history()}};$('copy').onclick=()=>navigator.clipboard.writeText($('answer').textContent);$('solve').onclick=async()=>{if(!navigator.onLine){syncOnline();return}if(!image){$('status').textContent=tr('choosePhoto');return} const sentImage=image;$('solve').disabled=true;$('status').textContent=tr('working');try{const r=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,mime:'image/jpeg',grade:$('grade').value,subject:$('subject').value,mode:$('mode').value,lang:$('lang').value,note:$('note').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'UNAVAILABLE');show(d.answer,'data:image/jpeg;base64,'+sentImage);notifyDone();$('status').textContent='';try{save([{id:Date.now(),date:new Date().toLocaleString(),subject:$('subject').value,answer:d.answer,photo:'data:image/jpeg;base64,'+sentImage,grade:$('grade').value},...load()].slice(0,50));history();active=load()[0];renderThread()}catch{}}catch(e){$('status').textContent=errorText(e.message)}finally{$('solve').disabled=false}};
 
 function page(id){for(const x of ['home','historyPage','settingsPage'])$(x).hidden=x!==id;$('result').hidden=id!=='home'||!$('answer').textContent;window.scrollTo(0,0)}
 $('navHome').onclick=()=>page('home');$('navHistory').onclick=()=>page('historyPage');$('navSettings').onclick=()=>page('settingsPage');
@@ -17,300 +17,97 @@ const paths={scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1
 let currentPage='home';const previousPage=page;page=function(id){currentPage=id;previousPage(id);syncOnline()};function syncOnline(){const offline=!navigator.onLine;$('offline').hidden=!offline||currentPage!=='home';$('home').hidden=currentPage!=='home'||offline;for(const k of ['offlineTitle','offlineText','retry'])$(k).textContent=tr(k);$('languageLabel').textContent=tr('language')};window.addEventListener('online',syncOnline);window.addEventListener('offline',syncOnline);$('retry').onclick=syncOnline;const translateAll=$('lang').onchange;$('lang').onchange=()=>{translateAll();$('status').textContent='';$('settingsStatus').textContent='';syncOnline()};syncOnline();
 </script><style>#thread pre{padding:12px;background:#2563eb0c;border-radius:12px;user-select:text;-webkit-user-select:text}#guest button{margin:4px 0}#chat button{margin-top:8px}#preview[hidden]{display:none!important}</style><script>
 let active=null;const labels={ru:['Имя','Формулы','Уведомления','Аккаунт','Добро пожаловать','Скоро','Продолжить как гость','Кратко','Объясни','Другой способ','Дополнительный вопрос','Отправить','Лимит запросов исчерпан. Попробуйте позже.','Слишком много запросов. Подождите минуту.','Сервис временно недоступен.','Фото не подходит. Выберите другое.','ИИ временно занят.','Ответ не получен.','История хранится на этом устройстве.','Ответ готов','Нет уведомлений','Примеры формул'],kk:['Аты','Формулалар','Хабарландырулар','Аккаунт','Қош келдіңіз','Жақында','Қонақ ретінде жалғастыру','Қысқаша','Түсіндір','Басқа тәсіл','Қосымша сұрақ','Жіберу','Сұраныс лимиті аяқталды. Кейінірек қайталап көріңіз.','Сұраныс тым көп. Бір минут күтіңіз.','Қызмет уақытша қолжетімсіз.','Фото жарамсыз. Басқа фото таңдаңыз.','Жасанды интеллект уақытша бос емес.','Жауап алынбады.','Тарих осы құрылғыда сақталады.','Жауап дайын','Хабарландырулар жоқ','Формула мысалдары']};const L=i=>labels[$('lang').value][i];function errorText(code){return L(({QUOTA:12,RATE:13,PHOTO:15,BUSY:16,EMPTY:17})[code]??14)}
-function newLabels(){['nameLabel','formulas','notifications','account','welcome','unused','guestGo','short','explain','alternative','unused','ask'].forEach((id,i)=>{if($(id))$(id).textContent=L(i)});document.querySelectorAll('.soon').forEach(x=>x.textContent=L(5));$('question').placeholder=L(10);$('gl').textContent=$('lang').value==='kk'?'Сынып':'Класс'}const before=$('lang').onchange;$('lang').onchange=()=>{before();newLabels()};newLabels();$('grade').value=localStorage.getItem('reshalka-grade')||'7';$('grade').onchange=()=>localStorage.setItem('reshalka-grade',$('grade').value);$('profileName').value=localStorage.getItem('reshalka-name')||'';$('profileName').oninput=()=>localStorage.setItem('reshalka-name',$('profileName').value);
-function guest() {
-  $('guest').hidden = false;
-  $('home').hidden = true;
-  $('result').hidden = true;
-  $('offline').hidden = true;
-  $('historyPage').hidden = true;
-  $('settingsPage').hidden = true;
-  document.querySelector('nav').hidden = true;
-}
-
-$('guestGo').onclick = () => {
-  localStorage.setItem('reshalka-guest', '1');
-  $('guest').hidden = true;
-  document.querySelector('nav').hidden = false;
-  page('home');
-};
-
-$('account').onclick = guest;
-
-function formatAnswer(el, text) {
-  el.replaceChildren();
-  const parts = String(text || '').split(/(\*\*[\s\S]+?\*\*)/g);
-
-  parts.forEach(part => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      const strong = document.createElement('strong');
-      strong.textContent = part.slice(2, -2);
-      el.appendChild(strong);
-    } else {
-      el.appendChild(document.createTextNode(part));
-    }
-  });
-}
-
-const originalShow = show;
-
-show = function(answer, photo = '') {
-  originalShow(answer, photo);
-  formatAnswer($('answer'), answer);
-};
-
-function renderThread() {
-  $('thread').replaceChildren();
-
-  if (!active) return;
-
-  (active.thread || []).forEach(item => {
-    const box = document.createElement('div');
-    const question = document.createElement('b');
-    const answer = document.createElement('pre');
-
-    question.textContent = item.question;
-    formatAnswer(answer, item.answer);
-
-    box.append(question, answer);
-    $('thread').appendChild(box);
-  });
-}
-
-let asking = false;
-
-async function askQuestion(question) {
-  question = String(question || '').trim();
-
-  if (!question || asking) return;
-
-  if (!navigator.onLine) {
-    alert(tr('offlineText'));
-    return;
-  }
-
-  if (!active || !active.photo) {
-    alert(tr('choosePhoto'));
-    return;
-  }
-
-  const task = active;
-  asking = true;
-
-  const buttons = ['ask', 'short', 'explain', 'alternative'];
-
-  buttons.forEach(id => $(id).disabled = true);
-  $('ask').textContent = tr('working');
-
-  try {
-    const response = await fetch('/api/solve', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        image: task.photo.split(',')[1],
-        mime: 'image/jpeg',
-        grade: task.grade || $('grade').value,
-        subject: task.subject,
-        mode: 'followup',
-        lang: $('lang').value,
-        question: question,
-        previous: [
-          task.answer,
-          ...(task.thread || []).map(
-            x => x.question + '\n' + x.answer
-          )
-        ].join('\n').slice(-12000)
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'UNAVAILABLE');
-    }
-
-    if (!data.answer) {
-      throw new Error('EMPTY');
-    }
-
-    task.thread = task.thread || [];
-
-    task.thread.push({
-      question: question,
-      answer: data.answer
-    });
-
-    const records = load().map(item =>
-      item.id === task.id ? task : item
-    );
-
-    try {
-      save(records);
-    } catch {
-      alert(L(18));
-    }
-
-    if (active === task) {
-      renderThread();
-      $('question').value = '';
-    }
-
-    notifyDone();
-
-  } catch (error) {
-    alert(errorText(error.message));
-  } finally {
-    asking = false;
-    buttons.forEach(id => $(id).disabled = false);
-    $('ask').textContent = L(11);
-  }
-}
-
-$('ask').onclick = () =>
-  askQuestion($('question').value);
-
-$('short').onclick = () =>
-  askQuestion(
-    $('lang').value === 'kk'
-      ? 'Қысқаша жауап бер'
-      : 'Дай краткий ответ'
-  );
-
-$('explain').onclick = () =>
-  askQuestion(
-    $('lang').value === 'kk'
-      ? 'Қарапайым тілмен түсіндір'
-      : 'Объясни простыми словами'
-  );
-
-$('alternative').onclick = () =>
-  askQuestion(
-    $('lang').value === 'kk'
-      ? 'Басқа тәсілмен шеш'
-      : 'Реши другим способом'
-  );
-
-const formulaData = {
-  1: ['2 + 3 = 5', '5 − 2 = 3'],
-  2: ['a + b = b + a', '2 × 3 = 6'],
-  3: ['P = 4a', 'S = a × b'],
-  4: ['s = v × t', 'v = s / t'],
-  5: ['S = a × b', 'V = a × b × c'],
-  6: ['a / b = c / d', 'a × d = b × c'],
-  7: ['F = mg', 'ρ = m / V', 'v = s / t'],
-  8: ['I = U / R', 'P = UI', 'a² + b² = c²'],
-  9: ['D = b² − 4ac', 'F = ma'],
-  10: ['sin²α + cos²α = 1', 'E = mv² / 2'],
-  11: ["(xⁿ)′ = nxⁿ⁻¹", 'E = mc²']
-};
-
-function openPanel(title, lines) {
-  const dialog = document.createElement('dialog');
-
-  dialog.style.cssText =
-    'width:90%;max-width:420px;border:1px solid #94a3b8;' +
-    'border-radius:24px;padding:24px;' +
-    'background:' +
-    (document.body.classList.contains('dark')
-      ? '#1f2937;color:white'
-      : 'white;color:#17233c');
-
-  const heading = document.createElement('h2');
-  heading.textContent = title;
-  dialog.appendChild(heading);
-
-  lines.forEach(line => {
-    const p = document.createElement('p');
-    p.textContent = line;
-    dialog.appendChild(p);
-  });
-
-  const close = document.createElement('button');
-  close.className = 'primary';
-  close.textContent =
-    $('lang').value === 'kk' ? 'Жабу' : 'Закрыть';
-
-  close.onclick = () => dialog.close();
-  dialog.appendChild(close);
-
-  dialog.addEventListener('close', () => dialog.remove());
-
-  document.body.appendChild(dialog);
-  dialog.showModal();
-}
-
-$('formulas').onclick = () => {
-  openPanel(
-    L(21) + ' · ' + $('grade').value,
-    formulaData[$('grade').value] || []
-  );
-};
-
-$('notifications').onclick = () => {
-  const records = load().slice(0, 10);
-
-  openPanel(
-    L(2),
-    records.length
-      ? records.map(item => L(19) + ' · ' + item.date)
-      : [L(20)]
-  );
-};
-
-const fixedStyle = document.createElement('style');
-
-fixedStyle.textContent = `
-  dialog::backdrop {
-    background: rgba(15,23,42,.55);
-    backdrop-filter: blur(5px);
-  }
-
-  dialog {
-    animation: enter .25s ease;
-  }
-
-  #chat .row button {
-    flex: 1;
-    min-height: 44px;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  #thread pre {
-    line-height: 1.65;
-    overflow-wrap: anywhere;
-  }
-
-  #nameLabel {
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  #profileName {
-    margin-bottom: 12px;
-  }
-
-  body.dark input {
-    background: #1f2937;
-    color: #e5e7eb;
-    border-color: #374151;
-  }
-`;
-
-document.head.appendChild(fixedStyle);
-
-newLabels();
-history();
-
-if (localStorage.getItem('reshalka-guest') !== '1') {
-  guest();
-} else {
-  $('guest').hidden = true;
-  page('home');
-}
-
-</script>
-</body>
-</html>
+function newLabels(){['nameLabel','unused','unused','account','welcome','unused','guestGo','short','explain','alternative','unused','ask'].forEach((id,i)=>{if($(id))$(id).textContent=L(i)});document.querySelectorAll('.soon').forEach(x=>x.textContent=L(5));$('question').placeholder=L(10);$('gl').textContent=$('lang').value==='kk'?'Сынып':'Класс'}const before=$('lang').onchange;$('lang').onchange=()=>{before();newLabels()};newLabels();$('grade').value=localStorage.getItem('reshalka-grade')||'7';$('grade').onchange=()=>localStorage.setItem('reshalka-grade',$('grade').value);$('profileName').value=localStorage.getItem('reshalka-name')||'';$('profileName').oninput=()=>localStorage.setItem('reshalka-name',$('profileName').value);
+function guest(){ $('guest').hidden=false;for(const id of ['home','result','offline','historyPage','settingsPage','formulaPage']){if($(id))$(id).hidden=true}document.querySelector('nav').hidden=true}if(!localStorage.getItem('reshalka-guest'))guest();$('guestGo').onclick=()=>{localStorage.setItem('reshalka-guest','1');$('guest').hidden=true;document.querySelector('nav').hidden=false;page('home')};$('account').onclick=guest;
+function renderThread(){$('thread').replaceChildren();for(const m of (active?.chat||active?.thread?.map(x=>({q:x.question,a:x.answer}))||[])){const p=document.createElement('pre');formatAnswer(p,m.q+'\n\n'+m.a);$('thread').append(p)}}async function ask(q){if(!q||!active?.photo)return;if(!navigator.onLine){$('status').textContent=tr('offlineTitle');return}if($('ask').disabled)return;const item=active;$('ask').disabled=true;$('ask').textContent=tr('working');try{const r=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:item.photo.split(',')[1],mime:'image/jpeg',grade:item.grade,subject:item.subject,lang:$('lang').value,mode:'follow-up',question:q,previous:[item.answer,...(item.chat||item.thread?.map(x=>({q:x.question,a:x.answer}))||[]).map(m=>m.q+'\n'+m.a)].join('\n')})});const d=await r.json();if(!r.ok)throw Error(d.error);item.chat=[...(item.chat||item.thread?.map(x=>({q:x.question,a:x.answer}))||[]),{q,a:d.answer}];save(load().map(x=>(item.id?x.id===item.id:x.date===item.date)?item:x));if(active===item){renderThread();$('question').value=''}notifyDone()}catch(e){alert(errorText(e.message))}finally{$('ask').disabled=false;$('ask').textContent=L(11)}}$('ask').onclick=()=>ask($('question').value.trim());['short','explain','alternative'].forEach((id,i)=>$(id).onclick=()=>ask(L(7+i)));
+function formatAnswer(el,text){el.replaceChildren();for(const part of String(text||'').split(/(\*\*[\s\S]+?\*\*)/g)){const n=part.startsWith('**')&&part.endsWith('**')?document.createElement('strong'):document.createTextNode(part);if(n.nodeType===1)n.textContent=part.slice(2,-2);el.append(n)}}
+</script><style>
+#formulaPage{background:transparent;border:0;box-shadow:none;padding:0}#formulaPage h2{font-size:28px;margin:8px 0}.filters{display:flex;gap:8px;overflow:auto;padding:12px 0}.filters button{white-space:nowrap;font-size:13px}.filters .selected{background:#2563eb;color:white}.formulaCard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;animation:enter .25s ease}.formulaCard strong{display:block;font-size:23px;margin:10px 0;overflow-wrap:anywhere;user-select:text}.formulaCard button{float:right;padding:8px}.formulaCard button svg{margin:0}.formulaCard small{color:#64748b}body.dark{--surface:#1f2937}body.dark .formulaCard small{color:#b0bdd0}#notify{display:flex;align-items:center;gap:8px}#notify svg{flex-shrink:0}.switch{margin-left:auto;width:46px;height:27px;border-radius:20px;background:#94a3b8;padding:3px;flex-shrink:0;transition:background .2s}.switch:before{content:'';display:block;background:white;width:21px;height:21px;border-radius:50%;transition:transform .2s}.switch.on{background:#2563eb}.switch.on:before{transform:translateX(19px)}nav button{min-width:0;font-size:10px}#chat .row button{flex:1;font-size:13px}body.dark input{background:#1f2937;color:white;border-color:#374151}
+</style><script>
+const kk=()=>$('lang').value==='kk', tx=(r,k)=>kk()?k:r;
+const data=`1|m|Сложение|Қосу|a+b=b+a
+1|m|Вычитание|Азайту|a−b=c ⇔ c+b=a
+1|m|Сумма трёх чисел|Үш санның қосындысы|(a+b)+c=a+(b+c)
+2|m|Умножение|Көбейту|a×b=b×a
+2|m|Деление|Бөлу|a:b=c ⇔ b×c=a
+2|m|Удвоение|Екі еселеу|2a=a+a
+3|m|Распределительный закон|Үлестірімділік заңы|a(b+c)=ab+ac
+3|g|Периметр квадрата|Шаршы периметрі|P=4a
+3|g|Периметр прямоугольника|Тіктөртбұрыш периметрі|P=2(a+b)
+3|g|Площадь прямоугольника|Тіктөртбұрыш ауданы|S=ab
+4|m|Расстояние|Қашықтық|s=vt
+4|m|Скорость|Жылдамдық|v=s/t
+4|m|Время|Уақыт|t=s/v
+4|g|Объём куба|Текше көлемі|V=a³
+4|g|Объём параллелепипеда|Параллелепипед көлемі|V=abc
+5|m|Сложение дробей|Бөлшектерді қосу|a/b+c/d=(ad+bc)/bd
+5|m|Умножение дробей|Бөлшектерді көбейту|a/b×c/d=ac/bd
+5|m|Деление дробей|Бөлшектерді бөлу|(a/b):(c/d)=ad/bc
+5|m|Процент числа|Санның пайызы|b=ap/100
+5|m|Среднее арифметическое|Арифметикалық орта|x̄=(x₁+…+xₙ)/n
+6|m|Пропорция|Пропорция|a/b=c/d ⇒ ad=bc
+6|m|Прямая пропорциональность|Тура пропорционалдық|y=kx
+6|m|Обратная пропорциональность|Кері пропорционалдық|y=k/x
+6|g|Длина окружности|Шеңбер ұзындығы|C=2πr
+6|g|Площадь круга|Дөңгелек ауданы|S=πr²
+7|a|Квадрат суммы|Қосынды квадраты|(a+b)²=a²+2ab+b²
+7|a|Квадрат разности|Айырма квадраты|(a−b)²=a²−2ab+b²
+7|a|Разность квадратов|Квадраттар айырмасы|a²−b²=(a−b)(a+b)
+7|a|Степени|Дәрежелер|aᵐaⁿ=aᵐ⁺ⁿ
+7|a|Линейная функция|Сызықтық функция|y=kx+b
+7|g|Углы треугольника|Үшбұрыш бұрыштары|α+β+γ=180°
+7|g|Площадь треугольника|Үшбұрыш ауданы|S=ah/2
+7|p|Плотность|Тығыздық|ρ=m/V
+7|p|Сила тяжести|Ауырлық күші|F=mg
+7|p|Давление|Қысым|p=F/S
+7|p|Гидростатическое давление|Гидростатикалық қысым|p=ρgh
+7|p|Сила Архимеда|Архимед күші|F=ρgV
+7|p|Работа|Жұмыс|A=Fs (F ∥ s)
+7|p|Мощность|Қуат|P=A/t
+7|c|Массовая доля|Массалық үлес|w=m₁/m×100%
+8|a|Квадратное уравнение|Квадрат теңдеу|D=b²−4ac
+8|a|Корни уравнения|Теңдеу түбірлері|x=(−b±√D)/(2a)
+8|a|Теорема Виета|Виет теоремасы|x₁+x₂=−b/a; x₁x₂=c/a
+8|g|Теорема Пифагора|Пифагор теоремасы|a²+b²=c²
+8|g|Площадь трапеции|Трапеция ауданы|S=(a+b)h/2
+8|g|Площадь параллелограмма|Параллелограмм ауданы|S=ah
+8|p|Закон Ома|Ом заңы|I=U/R
+8|p|Электрическая мощность|Электр қуаты|P=UI
+8|p|Количество теплоты|Жылу мөлшері|Q=cmΔT
+8|p|Последовательное соединение|Тізбектей жалғау|R=R₁+R₂
+8|p|Параллельное соединение|Параллель жалғау|1/R=1/R₁+1/R₂
+8|c|Количество вещества|Зат мөлшері|n=m/M
+8|c|Число частиц|Бөлшектер саны|N=nNₐ
+9|a|Арифметическая прогрессия|Арифметикалық прогрессия|aₙ=a₁+(n−1)d
+9|a|Сумма прогрессии|Прогрессия қосындысы|Sₙ=n(a₁+aₙ)/2
+9|a|Геометрическая прогрессия|Геометриялық прогрессия|bₙ=b₁qⁿ⁻¹
+9|g|Теорема косинусов|Косинустар теоремасы|c²=a²+b²−2ab cos γ
+9|g|Теорема синусов|Синустар теоремасы|a/sin α=b/sin β=c/sin γ
+9|p|Второй закон Ньютона|Ньютонның екінші заңы|F=ma
+9|p|Импульс|Импульс|p=mv
+9|p|Кинетическая энергия|Кинетикалық энергия|E=mv²/2
+9|p|Потенциальная энергия|Потенциалдық энергия|E=mgh
+9|c|Молярная концентрация|Молярлық концентрация|c=n/V
+10|a|Тригонометрическое тождество|Тригонометриялық тепе-теңдік|sin²α+cos²α=1
+10|a|Синус суммы|Қосынды синусы|sin(a+b)=sin a cos b+cos a sin b
+10|a|Производная степени|Дәреженің туындысы|(xⁿ)′=nxⁿ⁻¹
+10|g|Объём призмы|Призма көлемі|V=Sh
+10|p|Уравнение идеального газа|Идеал газ теңдеуі|pV=nRT
+10|p|Закон Кулона|Кулон заңы|F=k|q₁q₂|/r²
+10|c|Выход продукта|Өнім шығымы|η=mфакт/mтеор×100%
+11|a|Первообразная|Алғашқы функция|∫xⁿdx=xⁿ⁺¹/(n+1)+C, n≠−1
+11|a|Логарифм произведения|Көбейтінді логарифмі|logₐ(xy)=logₐx+logₐy
+11|g|Объём конуса|Конус көлемі|V=πr²h/3
+11|g|Объём шара|Шар көлемі|V=4πr³/3
+11|p|Энергия фотона|Фотон энергиясы|E=hν
+11|p|Длина волны|Толқын ұзындығы|λ=v/f
+11|p|Связь массы и энергии|Масса мен энергия байланысы|E=mc²
+11|c|Водородный показатель|Сутектік көрсеткіш|pH=−log₁₀[H⁺]`.split('\n').map((line,i)=>{const [g,c,r,k,...f]=line.split('|');return {i,g:+g,c,r,k,f:f.join('|')}});
+const cats={m:['Математика','Математика'],a:['Алгебра','Алгебра'],g:['Геометрия','Геометрия'],p:['Физика','Физика'],c:['Химия','Химия']};let filter='all';let fav;try{fav=new Set(JSON.parse(localStorage.getItem('reshalka-fav')||'[]'))}catch{fav=new Set()}
+paths.calc='<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2"/>';paths.star='<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>';
+function formulas(){const grade=+$('grade').value;$('formulaTitle').textContent=tx('Формулы','Формулалар');$('formulaMeta').textContent=tx(grade+' класс · Без интернета',grade+'-сынып · Интернетсіз');$('formulaSearch').placeholder=tx('Поиск формулы','Формула іздеу');const q=$('formulaSearch').value.toLowerCase();const available=data.filter(x=>x.g<=grade);$('formulaFilters').replaceChildren();for(const key of ['all',...Object.keys(cats).filter(c=>available.some(x=>x.c===c)),'fav']){const b=document.createElement('button');b.textContent=key==='all'?tx('Все','Барлығы'):key==='fav'?tx('Избранное','Таңдаулылар'):cats[key][kk()?1:0];b.classList.toggle('selected',filter===key);b.onclick=()=>{filter=key;formulas()};$('formulaFilters').append(b)}const list=$('formulaList');list.replaceChildren();for(const x of available.filter(x=>(filter==='all'||filter===x.c||filter==='fav'&&fav.has(x.i))&&[x.r,x.k,x.f].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.g-a.g)){const card=document.createElement('div');card.className='formulaCard';const b=document.createElement('button');b.innerHTML=icon('star');b.style.color=fav.has(x.i)?'#2563eb':'';b.setAttribute('aria-label',tx('Избранное','Таңдаулы'));b.setAttribute('aria-pressed',fav.has(x.i));b.onclick=()=>{fav.has(x.i)?fav.delete(x.i):fav.add(x.i);localStorage.setItem('reshalka-fav',JSON.stringify([...fav]));formulas()};const small=document.createElement('small');small.textContent=cats[x.c][kk()?1:0]+' · '+x.g;const title=document.createElement('div');title.textContent=kk()?x.k:x.r;const f=document.createElement('strong');f.textContent=x.f;card.append(b,small,f,title);list.append(card)}if(!list.children.length)list.textContent=tx('Ничего не найдено','Ештеңе табылмады')}
+const basePage=page;page=function(id){basePage(id);$('formulaPage').hidden=id!=='formulaPage';$('navFormula').classList.toggle('active',id==='formulaPage');if(id==='formulaPage')formulas()};$('navFormula').onclick=()=>page('formulaPage');$('formulaSearch').oninput=formulas;
+function notificationUI(){const on=localStorage.getItem('reshalka-notify')==='1'&&window.Notification?.permission==='granted';$('notify').replaceChildren();$('notify').insertAdjacentHTML('afterbegin',icon('bell'));const t=document.createElement('span');t.textContent=tx('Уведомления','Хабарландырулар');const sw=document.createElement('span');sw.className='switch'+(on?' on':'');$('notify').append(t,sw);$('notify').setAttribute('role','switch');$('notify').setAttribute('aria-checked',on)}
+$('notify').onclick=async()=>{if(localStorage.getItem('reshalka-notify')==='1'){localStorage.setItem('reshalka-notify','0')}else if(!window.Notification){$('settingsStatus').textContent=tr('notifyUnavailable')}else{try{const p=await Notification.requestPermission();localStorage.setItem('reshalka-notify',p==='granted'?'1':'0');$('settingsStatus').textContent=p==='granted'?'':tr('notifyDenied')}catch{$('settingsStatus').textContent=tr('notifyUnavailable')}}notificationUI()};const oldNotify=notifyDone;notifyDone=async()=>{if(localStorage.getItem('reshalka-notify')==='1')await oldNotify()};
+function extraUI(){$('navFormula').textContent=tx('Формулы','Формулалар');$('navFormula').insertAdjacentHTML('afterbegin',icon('calc'));notificationUI();formulas()};const prevLang=$('lang').onchange;$('lang').onchange=()=>{prevLang();extraUI()};extraUI();
+</script></body></html>
