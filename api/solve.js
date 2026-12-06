@@ -1,115 +1,245 @@
-const limits = new Map();
+const crypto = require('crypto');
+const LIMIT = 20;
 
-module.exports = async (req, res) => {
-  if (req.method !== 'POST')
-    return res.status(405).json({ error: 'METHOD' });
+const reserve = `
+local u=tonumber(redis.call('GET',KEYS[1]) or '0')
+if u>=20 then return {1,u} end
+if tonumber(redis.call('GET',KEYS[2]) or '0')>=5 then return {2,u} end
+if tonumber(redis.call('GET',KEYS[3]) or '0')>=tonumber(ARGV[2]) then return {3,u} end
 
-  const {
-    image, mime, grade, subject, mode,
-    lang, note, question, previous
-  } = req.body || {};
+for i=1,3 do
+  local n=redis.call('INCR',KEYS[i])
+  if n==1 then
+    redis.call('EXPIRE',KEYS[i],i==2 and 60 or tonumber(ARGV[1]))
+  end
+end
 
-  if (!process.env.GEMINI_API_KEY)
-    return res.status(503).json({ error: 'UNAVAILABLE' });
-
-  if (
-    typeof image !== 'string' ||
-    image.length > 3500000 ||
-    !['image/jpeg', 'image/png', 'image/webp'].includes(mime)
-  )
-    return res.status(400).json({ error: 'PHOTO' });
-
-  const now = Date.now();
-  const ip = String(
-    req.headers['x-forwarded-for'] ||
-    req.socket?.remoteAddress ||
-    'unknown'
-  ).split(',')[0];
-
-  for (const [k, v] of limits)
-    if (v.until <= now) limits.delete(k);
-
-  const bucket = limits.get(ip) || {
-    count: 0,
-    until: now + 60000
-  };
-
-  if (bucket.count >= 5)
-    return res.status(429).json({ error: 'RATE' });
-
-  bucket.count++;
-  limits.set(ip, bucket);
-
-  try {
-    const model =
-      process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-
-    const prompt = `
-You are a school tutor.
-Answer in ${lang === 'kk' ? 'Kazakh' : 'Russian'}.
-Grade: ${String(grade).slice(0, 3)}.
-Subject: ${String(subject).slice(0, 80)}.
-Mode: ${String(mode).slice(0, 80)}.
-Note: ${String(note || '').slice(0, 500)}.
-Explain the photographed task step by step,
-final answer separately, plain text.
-If a follow-up is supplied, answer it
-using the photo and previous answer.
-Previous answer: ${String(previous || '').slice(0, 12000)}.
-Follow-up: ${String(question || '').slice(0, 1000)}
+return {0,u+1}
 `;
 
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': process.env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: prompt },
-              {
-                inline_data: {
-                  mime_type: mime,
-                  data: image
-                }
-              }
-            ]
-          }]
-        })
-      }
-    );
+async function redis(cmd) {
+  const r = await fetch(
+    process.env.UPSTASH_REDIS_REST_URL,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' +
+          process.env.UPSTASH_REDIS_REST_TOKEN,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(cmd),
+      signal: AbortSignal.timeout(5000)
+    }
+  );
 
-    const d = await r.json();
+  const d = await r.json();
 
-    if (!r.ok) {
-      console.error('Gemini status', r.status);
+  if (!r.ok || d.error) throw Error('REDIS');
 
-      return res.status(
-        r.status === 429 ? 429 : 502
-      ).json({
-        error:
-          r.status === 429 ? 'QUOTA' :
-          r.status === 503 ? 'BUSY' :
-          'UNAVAILABLE'
+  return d.result;
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (!['GET', 'POST'].includes(req.method))
+    return res.status(405).json({error:'METHOD'});
+
+  const global = Number(process.env.GEMINI_DAILY_LIMIT);
+
+  if (
+    !process.env.GEMINI_API_KEY ||
+    !process.env.UPSTASH_REDIS_REST_URL ||
+    !process.env.UPSTASH_REDIS_REST_TOKEN ||
+    !Number.isSafeInteger(global) ||
+    global < 1
+  ) {
+    return res.status(503).json({
+      error: 'UNAVAILABLE'
+    });
+  }
+
+  const ip = String(
+    req.headers['x-vercel-forwarded-for'] ||
+    req.socket?.remoteAddress ||
+    'unknown'
+  ).split(',')[0].trim();
+
+  const guest = String(
+    req.headers['x-guest-id'] || ''
+  );
+
+  const hash = s => crypto
+    .createHmac(
+      'sha256',
+      process.env.UPSTASH_REDIS_REST_TOKEN
+    )
+    .update(s)
+    .digest('hex');
+
+  const now = Date.now();
+
+  const day = Math.floor(
+    (now + 18000000) / 86400000
+  );
+
+  const ttl = Math.max(
+    1,
+    Math.ceil(
+      ((day + 1) * 86400000 - 18000000 - now) / 1000
+    )
+  );
+
+  const keys = [
+    'reshalka:v2:day:' + day + ':' +
+      hash(/^[a-f0-9-]{36}$/i.test(guest) ? guest : ip),
+    'reshalka:v2:minute:' + hash(ip),
+    'reshalka:v2:global:' + day
+  ];
+
+  let remaining;
+
+  try {
+    if (req.method === 'GET') {
+      const used = Number(
+        await redis(['GET', keys[0]]) || 0
+      );
+
+      return res.json({
+        remaining: Math.max(0, LIMIT - used),
+        limit: LIMIT
       });
     }
 
-    const answer = d.candidates?.[0]?.content?.parts
-      ?.map(p => p.text || '')
-      .join('\n');
+    const {
+      image, mime, grade, subject,
+      mode, lang, note, question, previous
+    } = req.body || {};
 
-    if (!answer)
-      return res.status(502).json({ error: 'EMPTY' });
+    if (
+      typeof image !== 'string' ||
+      !image.length ||
+      image.length > 3500000 ||
+      !['image/jpeg','image/png','image/webp'].includes(mime)
+    ) {
+      return res.status(400).json({
+        error: 'PHOTO'
+      });
+    }
 
-    return res.json({ answer });
+    const [status, used] = await redis([
+      'EVAL', reserve, 3, ...keys, ttl, global
+    ]);
 
-  } catch (e) {
-    console.error('Gemini connection', e.name);
-    return res.status(502).json({
+    remaining = Math.max(0, LIMIT - used);
+
+    if (status) {
+      return res.status(429).json({
+        error: [
+          '',
+          'DAILY_LIMIT',
+          'RATE',
+          'QUOTA'
+        ][status],
+        remaining
+      });
+    }
+
+    try {
+      const model =
+        process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+      const prompt = `
+School tutor.
+Answer in ${lang === 'kk' ? 'Kazakh' : 'Russian'}.
+Grade ${String(grade).slice(0,3)}.
+Subject ${String(subject).slice(0,80)}.
+Mode ${String(mode).slice(0,80)}.
+Note ${String(note || '').slice(0,500)}.
+Explain clearly, final answer separately.
+If follow-up, use photo and previous answer.
+Previous: ${String(previous || '').slice(-12000)}
+Question: ${String(question || '').slice(0,1000)}
+`;
+
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': process.env.GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                {text: prompt},
+                {
+                  inline_data: {
+                    mime_type: mime,
+                    data: image
+                  }
+                }
+              ]
+            }]
+          }),
+          signal: AbortSignal.timeout(25000)
+        }
+      );
+
+      const d = await r.json();
+
+      if (!r.ok) {
+        throw Error(
+          r.status === 429 ? 'QUOTA' :
+          r.status === 503 ? 'BUSY' :
+          'UNAVAILABLE'
+        );
+      }
+
+      const answer = d.candidates?.[0]?.content?.parts
+        ?.map(p => p.text || '')
+        .join('\n');
+
+      if (!answer) throw Error('EMPTY');
+
+      return res.json({
+        answer,
+        remaining,
+        limit: LIMIT
+      });
+
+    } catch (e) {
+      try {
+        const used = await redis([
+          'EVAL',
+          "local n=tonumber(redis.call('GET',KEYS[1]) or '0'); if n>0 then return redis.call('DECR',KEYS[1]) end; return 0",
+          1,
+          keys[0]
+        ]);
+
+        remaining = Math.max(0, LIMIT - used);
+
+      } catch {
+        remaining = undefined;
+      }
+
+      const error = [
+        'QUOTA', 'BUSY', 'EMPTY'
+      ].includes(e.message)
+        ? e.message
+        : 'UNAVAILABLE';
+
+      return res.status(
+        error === 'QUOTA' ? 429 : 502
+      ).json({
+        error,
+        remaining
+      });
+    }
+
+  } catch {
+    return res.status(503).json({
       error: 'UNAVAILABLE'
     });
   }
