@@ -113,17 +113,35 @@ module.exports = async (req, res) => {
 
     const {
       image, mime, grade, subject,
-      mode, lang, note, question, previous, schoolLanguage
+      mode, lang, note, question, previous,
+      schoolLanguage, images, targetLanguage
     } = req.body || {};
 
-    if (mode === 'teacher' ? !String(question || '').trim() : (
-      typeof image !== 'string' ||
-      !image.length ||
-      image.length > 3500000 ||
-      !['image/jpeg','image/png','image/webp'].includes(mime)
-    )) {
+    const photos = Array.isArray(images)
+      ? images
+      : image
+        ? [{data:image,mime}]
+        : [];
+
+    const valid =
+      photos.length <= 5 &&
+      photos.every(p =>
+        p &&
+        typeof p.data === 'string' &&
+        p.data.length &&
+        /^[A-Za-z0-9+/]+={0,2}$/.test(p.data) &&
+        ['image/jpeg','image/png','image/webp'].includes(p.mime)
+      ) &&
+      photos.reduce((n,p)=>n+p.data.length,0)<=3500000;
+
+    if (
+      !valid ||
+      (mode === 'teacher'
+        ? !String(question || '').trim()
+        : !photos.length)
+    ) {
       return res.status(400).json({
-        error: 'PHOTO'
+        error:'PHOTO'
       });
     }
 
@@ -156,10 +174,23 @@ Return only JSON array of objects with day
 subject (string as printed), room (string or empty
 if unknown). Never invent missing entries.
 Return [] if unreadable.`
+        : mode === 'translate-photo'
+        ? `Translate all readable text in the images into ${{
+            kk:'Kazakh',
+            ru:'Russian',
+            en:'English'
+          }[targetLanguage] || 'Kazakh'}.
+Preserve order. Mark unreadable text; do not invent.`
         : `
-School tutor. If mode is teacher, answer the text question without requiring a photo. Auto subject means detect automatically.
+School tutor. Read all attached images in order.
+If mode is teacher, answer the text question without requiring a photo.
+Auto subject means detect automatically.
 Answer in ${lang === 'kk' ? 'Kazakh' : 'Russian'}.
-Grade ${String(grade).slice(0,3)}. Adapt vocabulary and methods to this grade. For grades 1–4 use simple examples and avoid advanced notation unless requested. School instruction language: ${schoolLanguage === 'ru' ? 'Russian' : 'Kazakh'}. Keep the answer in the requested interface language.
+Grade ${String(grade).slice(0,3)}.
+Adapt vocabulary and methods to this grade.
+For grades 1–4 use simple examples and avoid advanced notation unless requested.
+School instruction language: ${schoolLanguage === 'ru' ? 'Russian' : 'Kazakh'}.
+Keep the answer in the requested interface language.
 Subject ${String(subject).slice(0,80)}.
 Mode ${String(mode).slice(0,80)}.
 Note ${String(note || '').slice(0,500)}.
@@ -178,16 +209,22 @@ Question: ${String(question || '').slice(0,1000)}
             'x-goog-api-key': process.env.GEMINI_API_KEY
           },
           body: JSON.stringify({
-            ...(mode === "schedule" ? {generationConfig:{responseMimeType:"application/json"}} : {}),
+            ...(mode === "schedule"
+              ? {
+                  generationConfig: {
+                    responseMimeType:"application/json"
+                  }
+                }
+              : {}),
             contents: [{
               parts: [
                 {text: prompt},
-                ...(mode === 'teacher' ? [] : [{
+                ...photos.map(p=>({
                   inline_data: {
-                    mime_type: mime,
-                    data: image
+                    mime_type:p.mime,
+                    data:p.data
                   }
-                }])
+                }))
               ]
             }]
           }),
@@ -206,7 +243,8 @@ Question: ${String(question || '').slice(0,1000)}
       }
 
       const answer = d.candidates?.[0]?.content?.parts
-        ?.filter(p => !p.thought).map(p => p.text || '')
+        ?.filter(p => !p.thought)
+        .map(p => p.text || '')
         .join('\n');
 
       if (!answer) throw Error('EMPTY');
@@ -239,7 +277,10 @@ Question: ${String(question || '').slice(0,1000)}
             x.period > 15 ||
             typeof x.subject !== 'string' ||
             !x.subject.trim() ||
-            (x.room != null && !['string','number'].includes(typeof x.room))
+            (
+              x.room != null &&
+              !['string','number'].includes(typeof x.room)
+            )
           )
         ) {
           throw Error('EMPTY');
