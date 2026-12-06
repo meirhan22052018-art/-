@@ -235,7 +235,7 @@ Question: ${String(question || '').slice(0,1000)}
             x.day < 1 ||
             x.day > 7 ||
             !Number.isInteger(x.period) ||
-            x.period < 1 ||
+            x.period < 0 ||
             x.period > 15 ||
             typeof x.subject !== 'string' ||
             !x.subject.trim() ||
