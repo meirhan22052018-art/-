@@ -113,15 +113,15 @@ module.exports = async (req, res) => {
 
     const {
       image, mime, grade, subject,
-      mode, lang, note, question, previous
+      mode, lang, note, question, previous, schoolLanguage
     } = req.body || {};
 
-    if (
+    if (mode === 'teacher' ? !String(question || '').trim() : (
       typeof image !== 'string' ||
       !image.length ||
       image.length > 3500000 ||
       !['image/jpeg','image/png','image/webp'].includes(mime)
-    ) {
+    )) {
       return res.status(400).json({
         error: 'PHOTO'
       });
@@ -157,9 +157,9 @@ subject (string as printed), room (string or empty
 if unknown). Never invent missing entries.
 Return [] if unreadable.`
         : `
-School tutor.
+School tutor. If mode is teacher, answer the text question without requiring a photo. Auto subject means detect automatically.
 Answer in ${lang === 'kk' ? 'Kazakh' : 'Russian'}.
-Grade ${String(grade).slice(0,3)}.
+Grade ${String(grade).slice(0,3)}. Adapt vocabulary and methods to this grade. For grades 1–4 use simple examples and avoid advanced notation unless requested. School instruction language: ${schoolLanguage === 'ru' ? 'Russian' : 'Kazakh'}. Keep the answer in the requested interface language.
 Subject ${String(subject).slice(0,80)}.
 Mode ${String(mode).slice(0,80)}.
 Note ${String(note || '').slice(0,500)}.
@@ -178,15 +178,16 @@ Question: ${String(question || '').slice(0,1000)}
             'x-goog-api-key': process.env.GEMINI_API_KEY
           },
           body: JSON.stringify({
+            ...(mode === "schedule" ? {generationConfig:{responseMimeType:"application/json"}} : {}),
             contents: [{
               parts: [
                 {text: prompt},
-                {
+                ...(mode === 'teacher' ? [] : [{
                   inline_data: {
                     mime_type: mime,
                     data: image
                   }
-                }
+                }])
               ]
             }]
           }),
@@ -205,7 +206,7 @@ Question: ${String(question || '').slice(0,1000)}
       }
 
       const answer = d.candidates?.[0]?.content?.parts
-        ?.map(p => p.text || '')
+        ?.filter(p => !p.thought).map(p => p.text || '')
         .join('\n');
 
       if (!answer) throw Error('EMPTY');
@@ -238,7 +239,7 @@ Question: ${String(question || '').slice(0,1000)}
             x.period > 15 ||
             typeof x.subject !== 'string' ||
             !x.subject.trim() ||
-            typeof x.room !== 'string'
+            (x.room != null && !['string','number'].includes(typeof x.room))
           )
         ) {
           throw Error('EMPTY');
@@ -250,7 +251,7 @@ Question: ${String(question || '').slice(0,1000)}
             day: x.day,
             period: x.period,
             subject: x.subject.slice(0,100),
-            room: x.room.slice(0,40)
+            room: String(x.room ?? "").slice(0,40)
           })),
           remaining,
           limit: LIMIT
