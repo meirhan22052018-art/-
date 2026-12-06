@@ -149,7 +149,14 @@ module.exports = async (req, res) => {
       const model =
         process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
-      const prompt = `
+      const prompt = mode === "schedule"
+        ? `Extract the weekly school timetable from the image.
+Return only JSON array of objects with day
+(Monday=1 to Sunday=7), period (positive integer),
+subject (string as printed), room (string or empty
+if unknown). Never invent missing entries.
+Return [] if unreadable.`
+        : `
 School tutor.
 Answer in ${lang === 'kk' ? 'Kazakh' : 'Russian'}.
 Grade ${String(grade).slice(0,3)}.
@@ -202,6 +209,53 @@ Question: ${String(question || '').slice(0,1000)}
         .join('\n');
 
       if (!answer) throw Error('EMPTY');
+
+      if (mode === 'schedule') {
+        let rows;
+
+        try {
+          rows = JSON.parse(
+            answer.replace(
+              /^\s*```(?:json)?\s*|\s*```\s*$/g,
+              ''
+            )
+          );
+        } catch {
+          throw Error('EMPTY');
+        }
+
+        if (
+          !Array.isArray(rows) ||
+          !rows.length ||
+          rows.length > 100 ||
+          rows.some(x =>
+            !x ||
+            !Number.isInteger(x.day) ||
+            x.day < 1 ||
+            x.day > 7 ||
+            !Number.isInteger(x.period) ||
+            x.period < 1 ||
+            x.period > 15 ||
+            typeof x.subject !== 'string' ||
+            !x.subject.trim() ||
+            typeof x.room !== 'string'
+          )
+        ) {
+          throw Error('EMPTY');
+        }
+
+        return res.json({
+          answer,
+          schedule: rows.map(x => ({
+            day: x.day,
+            period: x.period,
+            subject: x.subject.slice(0,100),
+            room: x.room.slice(0,40)
+          })),
+          remaining,
+          limit: LIMIT
+        });
+      }
 
       return res.json({
         answer,
