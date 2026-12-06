@@ -1,4 +1,4 @@
-const CACHE = 'reshalka-shell-v6';
+const CACHE = 'reshalka-shell-v7';
 
 const SHELL = [
   '/',
@@ -21,7 +21,8 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys.filter(k =>
-          k.startsWith('reshalka-shell-') && k !== CACHE
+          k.startsWith('reshalka-shell-') &&
+          k !== CACHE
         ).map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -59,5 +60,7 @@ self.addEventListener('fetch', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(self.clients.openWindow('/'));
+  event.waitUntil(
+    self.clients.openWindow('/')
+  );
 });
