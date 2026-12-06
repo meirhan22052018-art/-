@@ -152,7 +152,7 @@ module.exports = async (req, res) => {
       const prompt = mode === "schedule"
         ? `Extract the weekly school timetable from the image.
 Return only JSON array of objects with day
-(Monday=1 to Sunday=7), period (positive integer),
+(Monday=1 to Sunday=7), period (integer 0 to 15; preserve printed numbers, omit blank cells, never shift lesson numbers),
 subject (string as printed), room (string or empty
 if unknown). Never invent missing entries.
 Return [] if unreadable.`
